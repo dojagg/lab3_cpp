@@ -1,5 +1,6 @@
 #pragma once
 #include "Watch.h"
+
 class ElectronicWatch : public Watch
 {
 protected:
@@ -7,9 +8,10 @@ protected:
 
 public:
 	ElectronicWatch();
-	ElectronicWatch(const char* brand, float price, int batteryLife);
+	ElectronicWatch(const char brand[], float price, int batteryLife);
 	virtual ~ElectronicWatch();
 
+	virtual void printHeader();
 	int getBatteryLife() const;
 	void setBatteryLife(int newBatteryLife);
 

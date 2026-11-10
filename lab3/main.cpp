@@ -22,27 +22,39 @@ int main()
 		do
 		{
 			std::cout << "\n МЕНЮ ВЫБОРА" << std::endl;
-			std::cout << "1. Все часы" << std::endl;
-			std::cout << "2. Наручные часы" << std::endl;
-			std::cout << "3. Настольные часы" << std::endl;
-			std::cout << "4. Умные часы" << std::endl;
-			std::cout << "5. Изменить цену" << std::endl;
-			std::cout << "6. Добавить новые часы" << std::endl;
-			std::cout << "7. Выход" << std::endl;
+			std::cout << "1. Наручные часы" << std::endl;
+			std::cout << "2. Настольные часы" << std::endl;
+			std::cout << "3. Умные часы" << std::endl;
+			std::cout << "4. Выход" << std::endl;
 			std::cout << "Действие: ";
 			std::cin >> menuChoice;
-			std::cin.ignore();
+			std::cin.ignore();                                         // УЗНАТЬ КАК РАБОТАЕТ
 
-			if (menuChoice >= 1 && menuChoice <= 4)
-				showCatalog(catalog, N, menuChoice);                    
-			
-			else if (menuChoice == 5)
-				editWatchPrice(catalog, N);                             // изменение цены
-
-			else if (menuChoice == 6)
-				addWatch(catalog, N);                                   // добавление новых часов
-
-		} while (menuChoice != 7);                                      
+			if (menuChoice >= 1 && menuChoice <= 3)
+			{
+				showCatalog(catalog, N, menuChoice);
+				int choice;
+				std::cout << "1. Изменить цену" << std::endl;
+				std::cout << "2. Добавить новые часы" << std::endl;
+				std::cout << "3. Продолжить без изменений" << std::endl;
+				std::cout << "Выбор: ";
+				std::cin >> choice;
+				if (choice == 1)
+				{
+					editWatchPrice(catalog, N);                             // изменение цены
+					showCatalog(catalog, N, menuChoice);
+				}
+				else if (choice == 2)
+				{
+					addWatch(catalog, N, menuChoice);                                   // добавление новых часов
+					showCatalog(catalog, N, menuChoice);
+				}
+				else if (choice == 3)
+				{
+					continue;
+				}
+			}
+		} while (menuChoice != 4);                                      
 
 		for (int i = 0; i < N; i++)
 			delete catalog[i];                                          // удаляем созданные объекты

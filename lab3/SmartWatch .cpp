@@ -10,7 +10,7 @@ SmartWatch::SmartWatch() : ElectronicWatch()
 	this->hasHeartRate = false;
 }
 
-SmartWatch::SmartWatch(const char* brand, float price, int batteryLife, bool hasHeartRate)
+SmartWatch::SmartWatch(const char brand[], float price, int batteryLife, bool hasHeartRate)
 	: ElectronicWatch(brand, price, batteryLife)
 {
 	std::cout << "Конструктор - SmartWatch" << std::endl;
@@ -31,12 +31,13 @@ void SmartWatch::setHeartRate(bool heartRate)
 	this->hasHeartRate = heartRate;
 }
 
-//void SmartWatch::printRow() const
-//{
-//	ElectronicWatch::printRow();
-//	std::string spec = "Заряд: " + std::to_string(batteryLife) + " мес, " + (hasHeartRate ? "С пульсометром" : "Без пульсометра");
-//	std::cout  << std::setw(43) << spec << std::endl;
-//}
+
+void SmartWatch::printHeader()
+{
+	//std::cout << std::endl;
+	ElectronicWatch::printHeader();
+	std::cout << std::setw(18) << "Наличие пульсометра" << std::endl;
+}
 
 void SmartWatch::inputParams()
 {
@@ -46,9 +47,9 @@ void SmartWatch::inputParams()
 }
 
 std::ostream& operator<<(std::ostream& os, const SmartWatch& w)
-{
+{	
 	os << static_cast<const ElectronicWatch&>(w)
-		<< "Заряд: " << w.batteryLife << " мес, " << (w.hasHeartRate ? "С пульсометром" : "Без пульсометра");
+		<< (w.hasHeartRate ? "Да" : "Нет");
 	return os;
 }
 

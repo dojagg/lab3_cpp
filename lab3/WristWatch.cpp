@@ -10,7 +10,7 @@ WristWatch::WristWatch() : MechanicalWatch()                            // конст
 	this->isWaterproof = false;
 }
 
-WristWatch::WristWatch(const char* brand, float price, int accuracy, bool isWaterproof)
+WristWatch::WristWatch(const char brand[], float price, int accuracy, bool isWaterproof)
 	: MechanicalWatch(brand, price, accuracy)
 {
 	std::cout << "Конструктор - WristWatch" << std::endl;
@@ -33,12 +33,12 @@ void WristWatch::setWaterproof(bool waterproof)
 	this->isWaterproof = waterproof;
 }
 
-//void WristWatch::printRow() const                                       
-//{
-//	MechanicalWatch::printRow();                                        
-//	std::string spec = "Точность: " + std::to_string(accuracy) + " с/д, " + (isWaterproof ? "Влагозащита" : "Боится воды");
-//	std::cout <<  std::setw(43) << spec << std::endl;
-//}
+void WristWatch::printHeader()
+{
+	//std::cout << std::endl;
+	MechanicalWatch::printHeader();
+	std::cout << std::setw(18) << "Влагозащита" << std::endl;
+}
 
 void WristWatch::inputParams()                                          // ввод специфичных параметров
 {
@@ -50,7 +50,7 @@ void WristWatch::inputParams()                                          // ввод 
 std::ostream& operator<<(std::ostream& os, const WristWatch& w)
 {
 	os << static_cast<const MechanicalWatch&>(w)
-		<< "Точность: " << w.accuracy << " с/д, " << (w.isWaterproof ? "Влагозащита" : "Боится воды");
+		 << (w.isWaterproof ? "Да" : "Нет");
 	return os;
 }
 

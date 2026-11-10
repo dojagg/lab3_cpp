@@ -10,7 +10,7 @@ DeskWatch::DeskWatch() : MechanicalWatch()
 	this->hasAlarm = false;
 }
 
-DeskWatch::DeskWatch(const char* brand, float price, int accuracy, bool hasAlarm)
+DeskWatch::DeskWatch(const char brand[], float price, int accuracy, bool hasAlarm)
 	: MechanicalWatch(brand, price, accuracy)
 {
 	std::cout << "Конструктор - DeskWatch" << std::endl;
@@ -31,12 +31,12 @@ void DeskWatch::setAlarm(bool alarm)
 	this->hasAlarm = alarm;
 }
 
-//void DeskWatch::printRow() const
-//{
-//	MechanicalWatch::printRow();
-//	std::string spec = "Точность: " + std::to_string(accuracy) + " с/д, " + (hasAlarm ? "С будильником" : "Без будильника");
-//	std::cout << std::setw(43) << spec << std::endl;
-//}
+void DeskWatch::printHeader()
+{
+	//std::cout << std::endl;
+	MechanicalWatch::printHeader();
+	std::cout << std::setw(18) << "Будильник" << std::endl;
+}
 
 void DeskWatch::inputParams()
 {
@@ -50,7 +50,7 @@ void DeskWatch::inputParams()
 std::ostream& operator<<(std::ostream& os, const DeskWatch& w)
 {
 	os << static_cast<const MechanicalWatch&>(w)
-		<< "Точность: " << w.accuracy << " с/д, " << (w.hasAlarm ? "С будильником" : "Без будильника");
+		<< (w.hasAlarm ? "Да" : "Нет");
 	return os;
 }
 

@@ -3,36 +3,53 @@
 #include "DeskWatch.h"
 #include "SmartWatch.h"
 #include <iostream>
+#include <iomanip>
 
-void showCatalog(Watch* catalog[], int size, int filterType)
+void showCatalog(Watch* catalog[], int size, int filtermenuChoice)
 {
-	std::cout << "\nТЕКУЩИЙ КАТАЛОГ:" << std::endl;
-	Watch::printHeader();                                               // шапка
+	std::cout << "\nТЕКУЩИЙ КАТАЛОГ:\n" << std::endl;
+	if (size == 0)
+	{
+		std::cout << "Нет элементов!!!";
+		return;
+	}
+
+	bool printHeader = true;
 	for (int i = 0; i < size; i++)
 	{
 		WristWatch* ww = dynamic_cast<WristWatch*>(catalog[i]);
 		DeskWatch* dw = dynamic_cast<DeskWatch*>(catalog[i]);
 		SmartWatch* sw = dynamic_cast<SmartWatch*>(catalog[i]);
+		
+		if ((filtermenuChoice == 1 && ww) || (filtermenuChoice == 2 && dw) || (filtermenuChoice == 3 && sw))
+		{
+			if (printHeader)
+			{
 
-		if (filterType == 1) // Вывод всего каталога
-		{
-			if (ww) std::cout << *ww << std::endl;
-			else if (dw) std::cout << *dw << std::endl;
-			else if (sw) std::cout << *sw << std::endl;
-		}
-		else if (filterType == 2 && ww) // Только наручные
-		{
-			std::cout << *ww << std::endl;
-		}
-		else if (filterType == 3 && dw) // Только настольные
-		{
-			std::cout << *dw << std::endl;
-		}
-		else if (filterType == 4 && sw) // Только умные
-		{
-			std::cout << *sw << std::endl;
+				catalog[i]->printHeader();
+				std::cout << std::endl;
+				printHeader = false;
+			}
+
+			std::cout << std::setw(7) << i;
+
+			if (ww) // Только наручные
+			{
+				std::cout << *ww;
+			}
+			else if (dw) // Только настольные
+			{
+				std::cout << *dw;
+			}
+			else if (sw) // Только умные
+			{
+				std::cout << *sw;
+			}
+
+			std::cout << std::endl;
 		}
 	}
+	std::cout << std::endl;
 }
 
 void fillCatalog(Watch* catalog[], int& size, int mode)
@@ -44,22 +61,22 @@ void fillCatalog(Watch* catalog[], int& size, int mode)
 
 		for (int i = 0; i < size; i++)
 		{
-			int type;
+			int menuChoice;
 			std::cout << "\nВыберите тип для часов #" << i + 1 << ":" << std::endl;
 			std::cout << "1. Наручные" << std::endl;
 			std::cout << "2. Настольные" << std::endl;
 			std::cout << "3. Умные" << std::endl;
 			std::cout << "Ваш выбор : ";
-			std::cin >> type;
+			std::cin >> menuChoice;
 			std::cin.ignore();
 
-			if (type == 1)
+			if (menuChoice == 1)
 			{
 				std::cout << "Введите через пробел: Бренд Цену Точность(сек/д) Влагозащиту(1/0): ";
 				catalog[i] = new WristWatch();
 				std::cin >> *catalog[i];
 			}
-			else if (type == 2)
+			else if (menuChoice == 2)
 			{
 				std::cout << "Введите через пробел: Бренд Цену Точность(сек/д) Будильник(1/0): ";
 				catalog[i] = new DeskWatch();
@@ -89,20 +106,20 @@ void fillCatalog(Watch* catalog[], int& size, int mode)
 
 void editWatchPrice(Watch* catalog[], int size)
 {
-	showCatalog(catalog, size, 1);                                      
+	//showCatalog(catalog, size, 1);                                      
 
 	int id;
 	float newPrice;
-	std::cout << "Введите номер часов по порядку (от 1 до " << size << "): ";
+	std::cout << "Введите номер часов по порядку: ";
 	std::cin >> id;
 
-	if (id >= 1 && id <= size)
+	if (id >= 0 && id < size)
 	{
-		std::cout << "Введите новую цену для " << catalog[id - 1]->getBrand() << " (руб.): ";
+		std::cout << "Введите новую цену для " << catalog[id]->getBrand() << " (руб.): ";
 		std::cin >> newPrice;
 
-		catalog[id - 1]->setPrice(newPrice);
-		std::cout << "Цена успешно обновлена! Новая цена: " << catalog[id - 1]->getPrice() << " руб." << std::endl;
+		catalog[id]->setPrice(newPrice);
+		std::cout << "Цена успешно обновлена! Новая цена: " << catalog[id]->getPrice() << " руб." << std::endl;
 	}
 	else
 	{
@@ -110,25 +127,24 @@ void editWatchPrice(Watch* catalog[], int size)
 	}
 }
 
-void addWatch(Watch* catalog[], int& size)
+void addWatch(Watch* catalog[], int& size, int menuChoice)
 {
-	int type;
 	std::cout << "\n ДОБАВЛЕНИЕ НОВЫХ ЧАСОВ" << std::endl;
-	std::cout << "Выберите тип: " << std::endl;
-	std::cout << "1. Наручные" << std::endl;
-	std::cout << "2. Настольные" << std::endl;
-	std::cout << "3. Умные" << std::endl;
-	std::cout << "Ваш выбор : ";
-	std::cin >> type;
-	std::cin.ignore();
+	//std::cout << "Выберите тип: " << std::endl;
+	//std::cout << "1. Наручные" << std::endl;
+	//std::cout << "2. Настольные" << std::endl;
+	//std::cout << "3. Умные" << std::endl;
+	//std::cout << "Ваш выбор : ";
+	/*std::cin >> menuChoice;
+	std::cin.ignore();*/
 
-	if (type == 1)
+	if (menuChoice == 1)
 	{
 		catalog[size] = new WristWatch();
 		std::cout << "Введите через пробел: Бренд Цену Точность(сек/д) Влагозащиту(1/0): ";
 		std::cin >> *(dynamic_cast<WristWatch*>(catalog[size]));
 	}
-	else if (type == 2)
+	else if (menuChoice == 2)
 	{
 		catalog[size] = new DeskWatch();
 		std::cout << "Введите через пробел: Бренд Цену Точность(сек/д) Будильник(1/0): ";
@@ -142,5 +158,5 @@ void addWatch(Watch* catalog[], int& size)
 	}
 
 	size++;
-	std::cout << "Часы успешно добавлены! Теперь в каталоге: " << size << " шт." << std::endl;
+	std::cout << "Часы успешно добавлены!" << std::endl;
 }

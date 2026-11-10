@@ -7,7 +7,7 @@ private:
 
 public:
 	WristWatch();
-	WristWatch(const char* brand, float price, int accuracy, bool isWaterproof);
+	WristWatch(const char brand[], float price, int accuracy, bool isWaterproof);
 	~WristWatch();
 
 	bool getWaterproof() const;
@@ -16,5 +16,6 @@ public:
 	friend std::ostream& operator<<(std::ostream& os, const WristWatch& w);
 	friend std::istream& operator>>(std::istream& is, WristWatch& w);
 
+	virtual void printHeader();
 	void inputParams() override;
 };

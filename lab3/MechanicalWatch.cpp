@@ -10,7 +10,7 @@ MechanicalWatch::MechanicalWatch() : Watch()                            // конст
 	this->accuracy = 0;
 }
 
-MechanicalWatch::MechanicalWatch(const char* brand, float price, int accuracy)
+MechanicalWatch::MechanicalWatch(const char brand[], float price, int accuracy)
 	: Watch(brand, price)
 {
 	std::cout << "Конструктор - MechanicalWatch" << std::endl;
@@ -33,7 +33,7 @@ void MechanicalWatch::setAccuracy(int newAccuracy)                       // сетт
 
 std::ostream& operator<<(std::ostream& os, const MechanicalWatch& w)
 {
-	os << static_cast<const Watch&>(w) << std::setw(18) << "Механические";
+	os << static_cast<const Watch&>(w) << std::setw(18) << w.accuracy;
 	return os;
 }
 
@@ -44,8 +44,9 @@ std::istream& operator>>(std::istream& is, MechanicalWatch& w)
 	return is;
 }
 
-//void MechanicalWatch::printRow() const
-//{
-//	Watch::printRow();                                                 
-//	std::cout << std::setw(16) << "Механические"; 
-//}
+void MechanicalWatch::printHeader()
+{
+	//std::cout << std::endl;
+	Watch::printHeader();
+	std::cout << std::setw(18) << "Точность";
+}

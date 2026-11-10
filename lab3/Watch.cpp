@@ -6,10 +6,7 @@
 // КЛАСС Watch
 Watch::Watch()                                                          // конструктор
 {
-	std::cout << "Конструктор - Watch" << std::endl;
-	this->price = 0;
-	this->brand = new char[1];                                         
-	this->brand[0] = '\0';
+	std::cout << "Конструктор - Watch" << std::endl;;
 }
 
 Watch::Watch(const Watch& other)                                        // конструктор копирования
@@ -17,26 +14,20 @@ Watch::Watch(const Watch& other)                                        // конст
 	std::cout << "Конструктор - Watch" << std::endl;
 	this->price = other.price;
 
-	size_t len = strlen(other.brand);
-	this->brand = new char[len + 1];                                    
-	std::copy(other.brand, other.brand + len + 1, this->brand);
+	setBrand(brand);
 }
 
-Watch::Watch(const char* brand, float price)                            // конструктор с параметрами
+Watch::Watch(const char brand[], float price)                            // конструктор с параметрами
 {
 	std::cout << "Конструктор - Watch" << std::endl;
 	this->price = price;
 
-	size_t len = strlen(brand);
-	this->brand = new char[len + 1];
-	std::copy(brand, brand + len + 1, this->brand);
+	setBrand(brand);
 }
 
 Watch::~Watch()                                                         // деструктор базового класса
 {
 	std::cout << "Деструктор - Watch" << std::endl;
-	delete[] this->brand;                                               
-	this->brand = nullptr;
 }
 
 float Watch::getPrice() const                                           // геттер цены
@@ -55,44 +46,33 @@ void Watch::setPrice(float newPrice)                                    // сетте
 		this->price = newPrice;
 }
 
-void Watch::setBrand(const char* newBrand)                              // сеттер бренда 
+void Watch::setBrand(const char newBrand[])                              // сеттер бренда 
 {
-	delete[] this->brand;                                               
-
+	                                          
 	size_t len = strlen(newBrand);
-	this->brand = new char[len + 1];
 	std::copy(newBrand, newBrand + len + 1, this->brand);
 }
 
 void Watch::printHeader()                                               // метод отрисовки шапки таблицы
 {
-	std::cout << std::left
-		<< std::setw(15) << "\nБренд"
-		<< std::setw(16) << "Цена (руб.)"
-		<< std::setw(21) << "Тип механизма"
-		<< std::setw(45) << "Доп. характеристики\n" << std::endl;
+	std::cout
+		<< std::left << std::setw(7) << "id"
+		<< std::setw(15) << "Бренд"
+		<< std::setw(16) << "Цена (руб.)";
 }
 
-//void Watch::printRow() const                                            // метод вывода полей базового класса
-//{
-//	std::cout << std::setw(14) << this->brand << std::setw(11) << this->price;
-//}
 
 void Watch::inputParams() {}                                           
 
 std::ostream& operator<<(std::ostream& os, const Watch& w)
 {
-	os << std::left << std::setw(16) << w.brand << std::setw(15) << w.price;
+	os << std::left << std::setw(16) << w.brand << std::setw(18) << w.price;
 	return os;
 }
 
 std::istream& operator>>(std::istream& is, Watch& w)                    // функция перегрузка ввода
 {
-	char buffer[256];
-	is >> buffer;
-	w.setBrand(buffer);                                                 
-
-	is >> w.price;
+	is >> w.brand >> w.price;
 	return is;
 }
 

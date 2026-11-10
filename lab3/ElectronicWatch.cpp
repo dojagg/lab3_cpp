@@ -10,7 +10,7 @@ ElectronicWatch::ElectronicWatch() : Watch()                            // конст
 	this->batteryLife = 0;
 }
 
-ElectronicWatch::ElectronicWatch(const char* brand, float price, int batteryLife)
+ElectronicWatch::ElectronicWatch(const char brand[], float price, int batteryLife)
 	: Watch(brand, price)
 {
 	std::cout << " онструктор - ElectronicWatch" << std::endl;
@@ -33,15 +33,16 @@ void ElectronicWatch::setBatteryLife(int newBatteryLife)                  // сет
 		this->batteryLife = newBatteryLife;
 }
 
-//void ElectronicWatch::printRow() const                                  
-//{
-//	Watch::printRow();
-//	std::cout << std::setw(16) << "Ёлектронные";
-//}
+void ElectronicWatch::printHeader()                                  
+{
+	//std::cout << std::endl;
+	Watch::printHeader();
+	std::cout << std::setw(21) << "¬рем€ работы";
+}
 
 std::ostream& operator<<(std::ostream& os, const ElectronicWatch& w)
 {
-	os << static_cast<const Watch&>(w) << std::setw(18) << "Ёлектронные";
+	os << static_cast<const Watch&>(w) << std::setw(25) << w.batteryLife;
 	return os;
 }
 

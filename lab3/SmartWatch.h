@@ -7,7 +7,7 @@ private:
 
 public:
 	SmartWatch();
-	SmartWatch(const char* brand, float price, int batteryLife, bool hasHeartRate);
+	SmartWatch(const char brand[], float price, int batteryLife, bool hasHeartRate);
 	~SmartWatch();
 
 	bool getHeartRate() const;
@@ -16,5 +16,6 @@ public:
 	friend std::ostream& operator<<(std::ostream& os, const SmartWatch& w);
 	friend std::istream& operator>>(std::istream& is, SmartWatch& w);
 
+	virtual void printHeader();
 	void inputParams() override;
 };

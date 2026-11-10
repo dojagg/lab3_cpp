@@ -7,12 +7,13 @@ protected:
 
 public:
 	MechanicalWatch();
-	MechanicalWatch(const char* brand, float price, int accuracy);
+	MechanicalWatch(const char brand[], float price, int accuracy);
 	virtual ~MechanicalWatch();
 
 	int getAccuracy() const;
 	void setAccuracy(int newAccuracy);
-
+    
+	virtual void printHeader();
 	friend std::ostream& operator<<(std::ostream& os, const MechanicalWatch& w);
 	friend std::istream& operator>>(std::istream& is, MechanicalWatch& w);
 
