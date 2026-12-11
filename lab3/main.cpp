@@ -12,12 +12,48 @@ int main()
 		std::cout << "Введите через пробел: Бренд Цену Заряд(мес) Пульсометр(1/0): ";
 		std::cin >> arr[i];
 	}
+	std::cout << std::endl;
 	arr[0].printHeader();
 	for (int i = 0; i < 2; i++)
 	{
 		std::cout << std::setw(7) << i;
 		std::cout << arr[i] << std::endl;
 	}
+	std::cout << std::endl;
+
+	int id;
+	float newPrice;
+	std::cout << "Введите id часов для изменения цены - ";
+	std::cin >> id;
+	std::cout << "Введите новую цену для часов - ";
+	std::cin >> newPrice;
+	arr[id].setPrice(newPrice);
+	std::cout << std::endl;
+	arr[0].printHeader();
+	for (int i = 0; i < 2; i++)
+	{
+		std::cout << std::setw(7) << i;
+		std::cout << arr[i] << std::endl;
+	}
+	std::cout << std::endl;
+
+	int id1;
+	char newBrand[100];
+	std::cout << "Введите id часов для изменения бренда - ";
+	std::cin >> id1;
+	std::cout << "Введите новый бренд для часов - ";
+	std::cin >> newBrand;
+	arr[id1].setBrand(newBrand);
+	std::cout << std::endl;
+	arr[0].printHeader();
+	for (int i = 0; i < 2; i++)
+	{
+		std::cout << std::setw(7) << i;
+		std::cout << arr[i] << std::endl;
+	}
+	std::cout << std::endl;
+
+
 	//int amount = 0;
 
 	//if (!fillSmartWatches(arr, amount))                                 // заполнение массива
