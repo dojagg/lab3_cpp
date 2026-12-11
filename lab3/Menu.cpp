@@ -33,18 +33,12 @@ void showCatalog(Watch* catalog[], int size, int filtermenuChoice)
 
 			std::cout << std::setw(7) << i;
 
-			if (ww) // Только наручные
-			{
+			if (ww)                       // Только наручные
 				std::cout << *ww;
-			}
-			else if (dw) // Только настольные
-			{
+			else if (dw)                  // Только настольные
 				std::cout << *dw;
-			}
-			else if (sw) // Только умные
-			{
+			else if (sw)                  // Только умные
 				std::cout << *sw;
-			}
 
 			std::cout << std::endl;
 		}
@@ -88,9 +82,6 @@ void fillCatalog(Watch* catalog[], int& size, int mode)
 				catalog[i] = new SmartWatch();
 				std::cin >> *catalog[i];
 			}
-
-			std::cin >> *catalog[i];
-			catalog[i]->inputParams();
 		}
 	}
 	else
@@ -130,13 +121,6 @@ void editWatchPrice(Watch* catalog[], int size)
 void addWatch(Watch* catalog[], int& size, int menuChoice)
 {
 	std::cout << "\n ДОБАВЛЕНИЕ НОВЫХ ЧАСОВ" << std::endl;
-	//std::cout << "Выберите тип: " << std::endl;
-	//std::cout << "1. Наручные" << std::endl;
-	//std::cout << "2. Настольные" << std::endl;
-	//std::cout << "3. Умные" << std::endl;
-	//std::cout << "Ваш выбор : ";
-	/*std::cin >> menuChoice;
-	std::cin.ignore();*/
 
 	if (menuChoice == 1)
 	{
@@ -159,4 +143,105 @@ void addWatch(Watch* catalog[], int& size, int menuChoice)
 
 	size++;
 	std::cout << "Часы успешно добавлены!" << std::endl;
+}
+
+
+bool fillSmartWatches(SmartWatch* arr[], int& amount)                   // заполнение массива смарт-часов
+{
+	int choice = 0;
+	std::cout << "Выберите вариант ввода (с клавиатуры - 1, подготовленный - 2): ";
+	std::cin >> choice;
+
+	if (choice == 1)
+	{
+		std::cout << "Введите кол-во смарт-часов - ";
+		std::cin >> amount;
+
+		if (amount <= 0 || amount > MAX_SIZE)
+		{
+			std::cout << "Некорректное количество!" << std::endl;
+			return false;
+		}
+
+		for (int i = 0; i < amount; i++)
+		{
+			arr[i] = new SmartWatch();
+			std::cout << "Введите через пробел: Бренд Цену Заряд(мес) Пульсометр(1/0): ";
+			std::cin >> *arr[i];
+		}
+		return true;
+	}
+	else if (choice == 2)
+	{
+		amount = 3;                                                     // подготовленный вариант каталога из 3 штук
+		arr[0] = new SmartWatch("Apple", 850.0f, 2, true);
+		arr[1] = new SmartWatch("Samsung", 950.0f, 3, true);
+		arr[2] = new SmartWatch("Huawei", 900.0f, 2, true);
+		return true;
+	}
+	else
+	{
+		std::cout << "Неверный выбор!" << std::endl;
+		return false;
+	}
+}
+
+void showSmartWatches(SmartWatch* arr[], int amount, const char* title) // вывод каталога на экран
+{
+	if (amount <= 0 || arr[0] == nullptr)
+		return;
+
+	std::cout << std::endl << title << std::endl;
+	arr[0]->printHeader();
+
+	for (int i = 0; i < amount; i++)
+	{
+		if (arr[i] != nullptr)
+		{
+			std::cout << std::setw(7) << i;
+			std::cout << *arr[i] << std::endl;
+		}
+	}
+}
+
+void editSmartWatch(SmartWatch* arr[], int amount)                      // демонстрация геттеров и сеттеров
+{
+	int id = 0;
+	std::cout << std::endl << "Введите номер часов, которые хотите изменить - ";
+	std::cin >> id;
+
+	if (id >= 0 && id < amount && arr[id] != nullptr)
+	{
+		std::cout << "\nВыбраны часы:\n Бренд: " << arr[id]->getBrand()
+			<< ", Цена: " << arr[id]->getPrice()
+			<< ", Заряд: " << arr[id]->getBatteryLife()
+			<< ", Пульсометр: " << (arr[id]->getHeartRate() ? "Да" : "Нет") << std::endl;
+
+		char newBrand[100];
+		float newPrice;
+		int newBatt, newHeart;
+
+		std::cout << "\nВведите новые (Бренд Цена Заряд Пульсометр(1 - да, 0 - нет)): ";
+		std::cin >> newBrand >> newPrice >> newBatt >> newHeart;
+
+	
+		arr[id]->setBrand(newBrand);
+		arr[id]->setPrice(newPrice);
+		arr[id]->setBatteryLife(newBatt);
+		arr[id]->setHeartRate(newHeart == 1);
+	}
+	else
+	{
+		std::cout << "Ошибка: неверный номер часов!" << std::endl;
+	}
+}
+
+void clearSmartWatches(SmartWatch* arr[], int amount)                   // очистка памяти
+{
+	std::cout << std::endl;
+	for (int i = 0; i < amount; i++)
+	{
+		delete arr[i];
+		arr[i] = nullptr;
+	}
 }

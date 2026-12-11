@@ -34,17 +34,10 @@ void SmartWatch::setHeartRate(bool heartRate)
 
 void SmartWatch::printHeader()
 {
-	//std::cout << std::endl;
 	ElectronicWatch::printHeader();
 	std::cout << std::setw(18) << "Наличие пульсометра" << std::endl;
 }
 
-void SmartWatch::inputParams()
-{
-	int batt, heart;
-	std::cout << "Заряд батареи (мес): "; std::cin >> batt; setBatteryLife(batt);
-	std::cout << "Пульсометр (1-да, 0-нет): "; std::cin >> heart; hasHeartRate = (heart == 1);
-}
 
 std::ostream& operator<<(std::ostream& os, const SmartWatch& w)
 {	
